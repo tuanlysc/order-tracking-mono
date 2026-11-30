@@ -37,6 +37,16 @@ public enum ErrorCode {
     CATEGORY_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy danh mục"),
     CATEGORY_NAME_EXISTED(HttpStatus.CONFLICT, "Tên danh mục đã tồn tại trong cùng danh mục cha"),
     CATEGORY_INVALID_PARENT(HttpStatus.BAD_REQUEST, "Danh mục cha không hợp lệ"),
+
+    PRODUCT_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm"),
+    VARIANT_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy biến thể sản phẩm"),
+    SKU_EXISTED(HttpStatus.CONFLICT, "Mã SKU đã được sử dụng"),
+    VARIANT_DUPLICATED(HttpStatus.CONFLICT, "Biến thể với cùng kích cỡ và màu sắc đã tồn tại trong sản phẩm"),
+    INVALID_SALE_PRICE(HttpStatus.BAD_REQUEST, "Giá khuyến mãi phải lớn hơn 0 và không vượt quá giá gốc"),
+    PRODUCT_MUST_HAVE_VARIANT(HttpStatus.BAD_REQUEST, "Sản phẩm phải có ít nhất một biến thể"),
+    PRODUCT_HAS_OPEN_ORDERS(HttpStatus.CONFLICT, "Sản phẩm đang có đơn hàng giữ hàng, không thể xóa"),
+    INVENTORY_BELOW_RESERVED(HttpStatus.CONFLICT, "Tồn kho không được nhỏ hơn số lượng đang được giữ cho đơn hàng"),
+
     ;
 
 
