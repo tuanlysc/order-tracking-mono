@@ -17,7 +17,7 @@ import org.hibernate.annotations.SQLRestriction;
 @Entity
 @Table(name = "categories")
 @SQLDelete(sql = "UPDATE categories SET deleted = true, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
-@SQLRestriction("deleted = fasle")
+@SQLRestriction("deleted = false")
 @Getter
 @Setter
 @SuperBuilder

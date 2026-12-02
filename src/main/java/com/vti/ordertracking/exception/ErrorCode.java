@@ -47,6 +47,9 @@ public enum ErrorCode {
     PRODUCT_HAS_OPEN_ORDERS(HttpStatus.CONFLICT, "Sản phẩm đang có đơn hàng giữ hàng, không thể xóa"),
     INVENTORY_BELOW_RESERVED(HttpStatus.CONFLICT, "Tồn kho không được nhỏ hơn số lượng đang được giữ cho đơn hàng"),
 
+    CART_ITEM_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm trong giỏ hàng"),
+    VARIANT_NOT_AVAILABLE(HttpStatus.CONFLICT, "Sản phẩm hiện không được bán"),
+    INSUFFICIENT_STOCK(HttpStatus.CONFLICT, "Số lượng vượt quá tồn kho hiện có"),
     ;
 
 

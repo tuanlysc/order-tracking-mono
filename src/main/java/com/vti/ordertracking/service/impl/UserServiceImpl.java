@@ -16,6 +16,7 @@ import jakarta.persistence.criteria.Predicate;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,9 +37,12 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
 public class UserServiceImpl implements UserService {
 
-    private static final Set<String> SORTABLE_FIELDS = Set.of("createdAt", "email", "fullName", "role");
-    private static final int MAX_PAGE_SIZE = 100;
-    private static final char LIKE_ESCAPE = '!';
+    @NonFinal
+    protected Set<String> SORTABLE_FIELDS = Set.of("createdAt", "email", "fullName", "role");
+    @NonFinal
+    protected int MAX_PAGE_SIZE = 100;
+    @NonFinal
+    protected char LIKE_ESCAPE = '!';
 
     UserRepository userRepository;
     RefreshTokenRepository refreshTokenRepository;
